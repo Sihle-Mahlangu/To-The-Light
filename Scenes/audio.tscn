@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bp2hqtnf5pebh"]
+
+[ext_resource type="Script" uid="uid://b1fohcx3m52jj" path="res://Script/audio.gd" id="1_l04ps"]
+
+[node name="Audio" type="Control" unique_id=371120164]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+script = ExtResource("1_l04ps")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1207794905]
+layout_mode = 0
+offset_right = 370.0
+offset_bottom = 299.0
+
+[node name="Master" type="Label" parent="VBoxContainer" unique_id=1714151998]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Master Volume"
+
+[node name="Master Slider" type="HSlider" parent="VBoxContainer" unique_id=2038277922]
+layout_mode = 2
+size_flags_vertical = 2
+max_value = 1.0
+step = 0.05
+
+[node name="Sound" type="Label" parent="VBoxContainer" unique_id=62774160]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Sound Volume"
+
+[node name="Sound Slider" type="HSlider" parent="VBoxContainer" unique_id=586124794]
+layout_mode = 2
+size_flags_vertical = 2
+max_value = 1.0
+step = 0.05
+
+[node name="Music" type="Label" parent="VBoxContainer" unique_id=1498096046]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Music Volume"
+
+[node name="Music Slider" type="HSlider" parent="VBoxContainer" unique_id=302561624]
+layout_mode = 2
+size_flags_vertical = 2
+max_value = 1.0
+step = 0.05
+
+[node name="Confirm" type="Button" parent="VBoxContainer" unique_id=1851105419]
+layout_mode = 2
+text = "Confirm"
+
+[node name="back" type="Button" parent="VBoxContainer" unique_id=266484617]
+layout_mode = 2
+text = "Back "
+
+[connection signal="mouse_exited" from="VBoxContainer/Master Slider" to="." method="_on_master_slider_mouse_exited"]
+[connection signal="mouse_exited" from="VBoxContainer/Sound Slider" to="." method="_on_sound_slider_mouse_exited"]
+[connection signal="mouse_exited" from="VBoxContainer/Music Slider" to="." method="_on_music_slider_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Confirm" to="." method="_on_confirm_pressed"]
+[connection signal="pressed" from="VBoxContainer/back" to="." method="_on_back_pressed"]
